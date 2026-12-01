@@ -365,6 +365,11 @@ def test_invalid_depth_bins(ocean_depth_bins):
     ('sst_avhrr_mb_l3u.nc', ('sst', 'avhrr', 'metop-b', 'l3u', 'global', None)),
     ('sst_nggodas.nc', ('sst', 'avhrr', 'metop', 'unknown', 'global', None)),
     ('sst_viirs_npp_l3u.nc', ('sst', 'viirs', 'npp', 'l3u', 'global', None)),
+    # sst_noaa<N>: AVHRR up to NOAA-19, VIIRS from NOAA-20
+    ('sst_noaa11.nc', ('sst', 'avhrr', 'n11', 'unknown', 'global', None)),
+    ('sst_noaa6_l3u.nc', ('sst', 'avhrr', 'n06', 'l3u', 'global', None)),
+    ('sst_noaa20.nc', ('sst', 'viirs', 'n20', 'unknown', 'global', None)),
+    ('sst_avhrr_noaa7_l3u.nc', ('sst', 'avhrr', 'n07', 'l3u', 'global', None)),
     ('sst_abi_g16_l3c.nc', ('sst', 'abi', 'g16', 'l3c', 'global', None)),
     ('sss_smap_l2.nc', ('sss', 'smap', 'Unknown', 'l2', 'global', None)),
     ('wod_s_ctd.nc', ('wod', 'ctd', None, None, 'global', None)),

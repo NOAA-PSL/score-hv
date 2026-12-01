@@ -277,14 +277,16 @@ An optional `.YYYYMMDDHH` cycle may precede the `.nc`/`.nc4` extension, e.g.
 [rads_]adt[_<source>]_<altimeter>                             e.g. adt_glore_j3.nc, rads_adt_j3.nc
 icec_<sensor|product>[_<platform>][_<level>][_<north|south|nh|sh>]
                                                               e.g. icec_amsr2_north.nc, icec_nsidc_sh.nc
-sst_<sensor|product>[_<platform>][_<level>][_<region>]        e.g. sst_viirs_n20_l3u.nc, sst_avhrrf_mb_l3u.nc, sst_odyssea.nc
+sst_<sensor|product>[_<platform>][_<level>][_<region>]        e.g. sst_viirs_n20_l3u.nc, sst_avhrrf_mb_l3u.nc, sst_odyssea.nc, sst_noaa11.nc
 sss_<sensor>[_<platform>][_<level>]                           e.g. sss_smap_l2.nc
 wod_<t|s>_<platform>                                          e.g. wod_t_pfl.nc, wod_s_ctd.nc
 insitu_[<temp|salt>_]<profile|surface>_<platform>             e.g. insitu_profile_argo.nc4, insitu_temp_surface_drifter.nc
 icoads_<...>
 ```
 `sst_avhrrf_<ma|mb|mc>` is reported as sensor `avhrr` and satellite
-`metop-a|b|c`. For WOD and insitu files the sensor is the platform (`pfl`,
+`metop-a|b|c`. `sst_noaa<N>` (or `sst_<sensor>_noaa<N>`) is reported as
+satellite `n<NN>` (zero-padded) and, without a sensor token, sensor `avhrr` for
+NOAA-6 to NOAA-19 and `viirs` from NOAA-20 on. For WOD and insitu files the sensor is the platform (`pfl`,
 `argo`, `drifter`, ...) and the satellite is `None`.
 
 Files with any other name (including the `moana`, `pirata_t`, `rama_t` and
@@ -301,6 +303,7 @@ parsed from the current GDAS ocean diag file names is:
 | icec_amsr2_north.nc, icec_amsr2_south.nc | amsr2 | gcom-w1 | None | nh, sh |
 | icec_nsidc_nh.nc, icec_nsidc_sh.nc | ssmis | dmsp | None | nh, sh |
 | sst_odyssea.nc | multiple | ODYSSEA | l3 | global |
+| sst_noaa11.nc (sst_noaa\<N\>.nc) | avhrr (viirs for N ≥ 20) | n11 (n\<NN\>) | unknown | global |
 | wod_t_\<platform\>.nc, wod_s_\<platform\>.nc | \<platform\> (apb, ctd, drb, pfl, xbt, ...) | None | None | global |
 
 #### Request keys

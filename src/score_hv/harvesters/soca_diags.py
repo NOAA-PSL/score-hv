@@ -115,7 +115,9 @@ CELSIUS_UNITS = ('degc', 'deg_c', 'celsius', 'degree_celsius', 'degrees_celsius'
 KELVIN_UNITS = ('k', 'degk', 'deg_k', 'kelvin')
 
 _LEVEL_RE = re.compile(r'l[1-4][a-z]?')
-_NOAA_RE = re.compile(r'noaa(\d{2})')
+_NOAA_RE = re.compile(r'noaa(\d{1,2})')
+# NOAA-6 to NOAA-19 carry AVHRR; NOAA-20 (JPSS-1) onwards carry VIIRS
+FIRST_VIIRS_NOAA = 20
 _CYCLE_RE = re.compile(r'\d{10}')
 # a <run>.YYYYMMDD/HH directory, e.g. gdas.20230201/12
 _PATH_CYCLE_RE = re.compile(r'[^/\\]\.(\d{8})[/\\](\d{2})(?=[/\\]|$)')
@@ -181,11 +183,13 @@ def _parse_sst(tokens):
         sensor, satellite, product_level = SST_PRODUCTS[sensor]
         default_level = product_level or default_level
     elif noaa:
-        sensor, satellite = 'avhrr', f'n{noaa.group(1)}'
+        number = int(noaa.group(1))
+        sensor = 'viirs' if number >= FIRST_VIIRS_NOAA else 'avhrr'
+        satellite = f'n{number:02d}'
     elif sensor in SST_SATELLITES:
         noaa = _NOAA_RE.fullmatch(satellite)
         satellite = SST_SATELLITES[sensor].get(
-            satellite, f'n{noaa.group(1)}' if noaa else satellite)
+            satellite, f'n{int(noaa.group(1)):02d}' if noaa else satellite)
     file_region = next((SST_REGIONS[t] for t in tokens[1:] if t in SST_REGIONS), 'global')
     return dict(sensor=sensor, satellite=satellite,
                 level=_find_level(tokens, default_level), file_region=file_region)
