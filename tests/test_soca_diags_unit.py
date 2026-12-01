@@ -233,6 +233,27 @@ def test_filetime_falls_back_to_file_name_cycle(tmp_path):
     assert {record.filetime for record in records} == {datetime(2023, 8, 6, 12)}
 
 
+def test_file_without_observations_is_skipped(tmp_path, caplog):
+    # e.g. icec_nsidc_nh.nc of the 00, 06 and 18Z cycles
+    empty = write_diag(tmp_path / 'icec_nsidc_nh.nc',
+                       {'seaIceFraction': {group: [] for group in GROUPS}}, [],
+                       qc={'EffectiveQC0': {'seaIceFraction': []}})
+    wod = write_wod(tmp_path / 'wod_t_ctd.nc')
+    with caplog.at_level(logging.WARNING):
+        records = harvest_records([empty, wod], statistics=['count'])
+    assert {record.filenames for record in records} == {wod}
+    assert 'has no observations' in caplog.text
+
+
+def test_file_without_times_or_cycle_is_skipped(tmp_path, caplog):
+    filename = write_diag(tmp_path / 'wod_t_pfl.nc',
+                          {'waterTemperature': {group: [1.0, 2.0] for group in GROUPS}},
+                          np.ma.masked_all(2, dtype='i8'))
+    with caplog.at_level(logging.WARNING):
+        assert harvest_records([filename], QC_threshold=None) == []
+    assert 'no valid MetaData/dateTime' in caplog.text
+
+
 def test_multiple_files_and_unsupported_file_names(tmp_path, caplog):
     wod = write_wod(tmp_path / 'wod_t_ctd.nc')
     sst = write_diag(tmp_path / 'sst_nggodas.nc',

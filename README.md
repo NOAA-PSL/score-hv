@@ -335,7 +335,10 @@ STATISTIC_ALIASES = {'RMS': 'rms', 'n': 'count', 'nobs': 'count'}
 `StdDev` is the sample standard deviation (ddof=1) and `rms` is
 `sqrt(mean(x**2))`; statistics are computed in double precision. A record with
 no observations reports only `count` (0), and `StdDev` is not reported for a
-single observation.
+single observation. A file with no observations at all (e.g. the empty
+`icec_*.nc` files of the cycles without ice data), or with no valid
+`MetaData/dateTime` and no cycle in its file name, is skipped with a logged
+warning and gives no records, so no record is written without a `filetime`.
 
 #### Available variables
 ```python

@@ -584,7 +584,8 @@ class SOCADiagsHv(object):
         observations in the bin that pass EffectiveQC0 (see _time_qc_pass); it
         is shared by all data groups. If no time is selected, the median time
         of the whole file is used (the file name cycle if the file has no
-        valid times).
+        valid times). A file without observations, or without valid times
+        and a file name cycle, gives no records.
         """
         for group in ('MetaData', 'ObsValue'):
             if group not in dataset.groups:
@@ -597,8 +598,16 @@ class SOCADiagsHv(object):
         time_units = getattr(time_var, 'units', DEFAULT_TIME_UNITS)
         calendar = getattr(time_var, 'calendar', 'standard')
         times = read_float(time_var)
+        if times.size == 0:
+            # e.g. the icec files of the cycles without ice observations
+            logger.warning('%s has no observations; skipping it', filename)
+            return list()
         file_time = median_datetime(times, np.ones(times.size, dtype=bool),
                                     time_units, calendar) or file_info['cycle']
+        if file_time is None:
+            logger.warning('%s has no valid MetaData/dateTime and no cycle in its file '
+                           'name; skipping it', filename)
+            return list()
 
         depth = read_float(metadata.variables['depth']) if 'depth' in metadata.variables \
             else None
