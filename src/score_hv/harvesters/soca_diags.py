@@ -85,8 +85,9 @@ ICEC_PLATFORMS = {'amsr2': ('gcom-w1', 'amsr2'),
                   'nsidc': ('dmsp', 'ssmis'),
                   'ssmis': ('dmsp', 'ssmis')}
 HEMISPHERES = {'north': 'nh', 'nh': 'nh', 'south': 'sh', 'sh': 'sh'}
-# sst product token -> (sensor, satellite, default level)
-SST_PRODUCTS = {'nggodas': ('avhrr', 'metop', None),
+# sst product token -> (sensor, satellite, default level); products merging
+# several satellites are sensor 'multiple'
+SST_PRODUCTS = {'nggodas': ('multiple', 'NG-GODAS', None),
                 'odyssea': ('multiple', 'ODYSSEA', 'l3'),
                 'amsr2': ('amsr2', 'gcom-w1', None)}
 # sst sensor token -> {platform token: satellite}
@@ -173,8 +174,10 @@ def _parse_sst(tokens):
     satellite = names[1] if len(names) > 1 else 'unknown'
     default_level = 'unknown'
     noaa = _NOAA_RE.fullmatch(sensor)
-    if sensor in SST_PRODUCTS:
-        sensor, satellite, product_level = SST_PRODUCTS[sensor]
+    # a product token anywhere in the name wins, e.g. sst_avhrr_nggodas.nc
+    product = next((t for t in names if t in SST_PRODUCTS), None)
+    if product:
+        sensor, satellite, product_level = SST_PRODUCTS[product]
         default_level = product_level or default_level
     elif noaa:
         number = int(noaa.group(1))

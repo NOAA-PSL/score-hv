@@ -284,7 +284,10 @@ insitu_[<temp|salt>_]<profile|surface>_<platform>             e.g. insitu_profil
 icoads_<...>
 ```
 `sst_avhrrf_<ma|mb|mc>` is reported as sensor `avhrr` and satellite
-`metop-a|b|c`. `sst_noaa<N>` (or `sst_<sensor>_noaa<N>`) is reported as
+`metop-a|b|c`. A product token (`nggodas`, `odyssea`, `amsr2`) anywhere in an
+SST file name sets the sensor, satellite and default level, so
+`sst_avhrr_nggodas.nc` is reported like `sst_nggodas.nc`.
+`sst_noaa<N>` (or `sst_<sensor>_noaa<N>`) is reported as
 satellite `n<NN>` (zero-padded) and, without a sensor token, sensor `avhrr` for
 NOAA-6 to NOAA-19 and `viirs` from NOAA-20 on. For WOD and insitu files the sensor is the platform (`pfl`,
 `argo`, `drifter`, ...) and the satellite is `None`.
@@ -303,6 +306,7 @@ parsed from the current GDAS ocean diag file names is:
 | icec_amsr2_north.nc, icec_amsr2_south.nc | amsr2 | gcom-w1 | None | nh, sh |
 | icec_nsidc_nh.nc, icec_nsidc_sh.nc | ssmis | dmsp | None | nh, sh |
 | sst_odyssea.nc | multiple | ODYSSEA | l3 | global |
+| sst_nggodas.nc | multiple | NG-GODAS | unknown | global |
 | sst_noaa11.nc (sst_noaa\<N\>.nc) | avhrr (viirs for N ≥ 20) | n11 (n\<NN\>) | unknown | global |
 | wod_t_\<platform\>.nc, wod_s_\<platform\>.nc | \<platform\> (apb, ctd, drb, pfl, xbt, ...) | None | None | global |
 
