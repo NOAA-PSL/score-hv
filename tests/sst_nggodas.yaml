@@ -3,8 +3,8 @@ SST_No_Filter:
   QC_threshold: 999999.0
   variable: seaSurfaceTemperature
   components:
-    sensor: avhrr 
-    satellite: MetOp 
+    sensor: multiple
+    satellite: NG-GODAS
     level: unknown 
     file_region: global  
   expected_stats:
@@ -43,8 +43,8 @@ SST_Strict_Filter:
   QC_threshold: 10.0
   variable: seaSurfaceTemperature
   components:
-    sensor: avhrr 
-    satellite: MetOp 
+    sensor: multiple
+    satellite: NG-GODAS
     level: unknown 
     file_region: global  
   expected_stats:
