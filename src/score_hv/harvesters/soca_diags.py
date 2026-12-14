@@ -174,10 +174,12 @@ def _parse_sst(tokens):
     satellite = names[1] if len(names) > 1 else 'unknown'
     default_level = 'unknown'
     noaa = _NOAA_RE.fullmatch(sensor)
-    # a product token anywhere in the name wins, e.g. sst_avhrr_nggodas.nc
+    # a product token anywhere in the name sets the satellite; a leading sensor
+    # token keeps its sensor, e.g. sst_avhrr_nggodas.nc -> avhrr, NG-GODAS
     product = next((t for t in names if t in SST_PRODUCTS), None)
     if product:
-        sensor, satellite, product_level = SST_PRODUCTS[product]
+        product_sensor, satellite, product_level = SST_PRODUCTS[product]
+        sensor = sensor if sensor in SST_SATELLITES else product_sensor
         default_level = product_level or default_level
     elif noaa:
         number = int(noaa.group(1))
